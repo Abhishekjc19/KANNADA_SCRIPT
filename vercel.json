@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npm run build:web",
+  "outputDirectory": "dist-web",
+  "devCommand": "npm run playground",
+  "installCommand": "npm install"
+}

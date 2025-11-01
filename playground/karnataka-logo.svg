@@ -1,0 +1,18 @@
+<svg width="60" height="80" viewBox="0 0 368 472" xmlns="http://www.w3.org/2000/svg">
+  <rect width="368" height="472" fill="#0A3D4D"/>
+  
+  <!-- Yellow top portion (North Karnataka) -->
+  <path d="M 50 80 L 70 60 L 90 50 L 110 45 L 140 42 L 170 45 L 200 50 L 220 55 L 240 62 L 255 70 L 268 80 L 278 92 L 285 105 L 290 118 L 295 132 L 298 145 L 300 158 L 302 172 L 303 186 L 304 200 L 303 214 L 300 228 L 50 228 L 50 214 L 48 200 L 47 186 L 48 172 L 50 158 L 52 145 L 54 132 L 56 118 L 58 105 L 60 92 Z" 
+        fill="#FFED00" 
+        stroke="#000" 
+        stroke-width="1"/>
+  
+  <!-- Red bottom portion (South Karnataka) -->
+  <path d="M 50 228 L 300 228 L 298 242 L 295 256 L 290 270 L 285 284 L 278 298 L 268 312 L 255 325 L 240 338 L 330 352 L 340 360 L 345 370 L 348 380 L 348 390 L 345 400 L 340 408 L 332 415 L 322 420 L 310 424 L 295 427 L 278 428 L 260 427 L 240 424 L 220 420 L 200 415 L 180 408 L 160 400 L 140 390 L 120 378 L 100 365 L 80 350 L 65 335 L 52 320 L 42 305 L 35 290 L 30 275 L 27 260 L 25 245 Z" 
+        fill="#FF0000" 
+        stroke="#000" 
+        stroke-width="1"/>
+  
+  <!-- Text "KARNATAKA" -->
+  <text x="184" y="30" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#D4AF37" text-anchor="middle">KARNATAKA</text>
+</svg>

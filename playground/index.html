@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KannadaScript Playground 2.0 🚀</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 20px 30px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon {
+      width: 60px;
+      height: 40px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      color: #667eea;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: #764ba2;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .run-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .run-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    .run-btn:active {
+      transform: translateY(0);
+    }
+
+    .clear-btn {
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .clear-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .theme-toggle {
+      background: transparent;
+      border: 2px solid #667eea;
+      color: #667eea;
+      padding: 8px 16px;
+      font-size: 16px;
+    }
+
+    .theme-toggle:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .editor-panel {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .output-panel {
+      width: 400px;
+      min-width: 300px;
+    }
+
+    .panel-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px 20px;
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-badge {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    #editor {
+      height: calc(100vh - 350px);
+      min-height: 400px;
+      width: 100%;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .output-content {
+      padding: 20px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.8;
+      flex: 1;
+      overflow-y: auto;
+      max-height: calc(100vh - 300px);
+    }
+
+    .output-line {
+      margin-bottom: 8px;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-left: 3px solid #667eea;
+      border-radius: 4px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .error-line {
+      background: #fff3f3;
+      border-left-color: #e74c3c;
+      color: #e74c3c;
+    }
+
+    .examples-panel {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .example-btn {
+      margin: 5px;
+      padding: 8px 16px;
+      background: white;
+      color: #667eea;
+      border: 2px solid #667eea;
+      font-size: 12px;
+    }
+
+    .example-btn:hover {
+      background: #667eea;
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px 20px;
+      color: white;
+      font-size: 14px;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-text {
+      font-weight: 500;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .social-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .social-icon {
+      font-size: 18px;
+    }
+
+    /* Dark theme */
+    body.dark {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2d1b4e 100%);
+    }
+
+    body.dark .header {
+      background: rgba(30, 30, 30, 0.95);
+    }
+
+    body.dark h1 {
+      color: #8fa8ff;
+    }
+
+    body.dark .subtitle {
+      color: #b39ddb;
+    }
+
+    body.dark .panel {
+      background: #1e1e1e;
+      color: #d4d4d4;
+    }
+
+    body.dark .output-content {
+      background: #1e1e1e;
+    }
+
+    body.dark .output-line {
+      background: #2d2d2d;
+      border-left-color: #8fa8ff;
+      color: #d4d4d4;
+    }
+
+    body.dark .error-line {
+      background: #3d1f1f;
+      border-left-color: #f48771;
+      color: #f48771;
+    }
+
+    @media (max-width: 1024px) {
+      .main-container {
+        flex-direction: column;
+      }
+
+      .output-panel {
+        width: 100%;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <svg class="logo-icon" width="60" height="40" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+        <rect width="60" height="20" fill="#FFD700" />
+        <rect y="20" width="60" height="20" fill="#FF0000" />
+      </svg>
+      <div>
+        <h1>KannadaScript Playground 2.0</h1>
+        <div class="subtitle">ಕನ್ನಡದಲ್ಲಿ ಕೋಡಿಂಗ್</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+      <button class="clear-btn" onclick="clearEditor()">Clear</button>
+      <button class="run-btn" onclick="runCode()">▶ Run</button>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="panel editor-panel">
+      <div class="panel-header">
+        <span>📝 Code Editor</span>
+        <span class="panel-badge">KannadaScript</span>
+      </div>
+      <div id="editor">namaskara
+  // Your code here
+  helu "Hello, World!";
+  
+  idu number = 42;
+  helu "The answer is:", number;
+  
+matte sigona</div>
+    </div>
+
+    <div class="output-panel">
+      <div class="panel">
+        <div class="panel-header">
+          <span>📺 Output</span>
+          <span class="panel-badge">Console</span>
+        </div>
+        <div class="output-content" id="output">
+          <div style="color: #999; text-align: center; padding: 40px 20px;">
+            Press "Run" to execute your code...
+          </div>
+        </div>
+      </div>
+
+      <div class="examples-panel">
+        <strong style="color: #667eea; display: block; margin-bottom: 10px;">📚 Examples:</strong>
+        <button class="example-btn" onclick="loadExample('hello')">Hello World</button>
+        <button class="example-btn" onclick="loadExample('loop')">Loops</button>
+        <button class="example-btn" onclick="loadExample('function')">Functions</button>
+        <button class="example-btn" onclick="loadExample('fibonacci')">Fibonacci</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-content">
+      <span class="footer-text">Made with ❤️ for Kannada</span>
+      <div class="social-links">
+        <a href="https://github.com/Abhishekjc19" target="_blank" class="social-link" rel="noopener noreferrer">
+          <span class="social-icon">🐙</span>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/abhishek-j-c-78855829b" target="_blank" class="social-link" rel="noopener noreferrer">
+          <span class="social-icon">💼</span>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { KannadaScript } from './playground.ts';
+    window.KannadaScript = KannadaScript;
+    
+    window.runCode = function() {
+      const code = window.editor.getValue();
+      const outputDiv = document.getElementById('output');
+      outputDiv.innerHTML = '';
+
+      const outputs = [];
+      
+      try {
+        KannadaScript.run(code, (text) => {
+          outputs.push({ text, isError: false });
+        });
+
+        if (outputs.length === 0) {
+          outputs.push({ text: 'Program executed successfully! (No output)', isError: false });
+        }
+      } catch (error) {
+        outputs.push({ text: error.message, isError: true });
+      }
+
+      outputs.forEach(({ text, isError }) => {
+        const line = document.createElement('div');
+        line.className = 'output-line' + (isError ? ' error-line' : '');
+        line.textContent = text;
+        outputDiv.appendChild(line);
+      });
+    };
+
+    window.clearEditor = function() {
+      window.editor.setValue('namaskara\n  \nmatte sigona');
+      document.getElementById('output').innerHTML = '<div style="color: #999; text-align: center; padding: 40px 20px;">Press "Run" to execute your code...</div>';
+    };
+
+    window.toggleTheme = function() {
+      document.body.classList.toggle('dark');
+      const theme = document.body.classList.contains('dark') ? 'vs-dark' : 'vs';
+      monaco.editor.setTheme(theme);
+    };
+
+    window.loadExample = function(example) {
+      const examples = {
+        hello: `namaskara
+  helu "Namaskara! Welcome to KannadaScript! 🎉";
+  helu "This is a programming language in Kannada";
+  
+  idu name = "Developer";
+  helu "Hello,", name;
+matte sigona`,
+        
+        loop: `namaskara
+  idu i = 0;
+  
+  helu "Counting from 0 to 5:";
+  ellivargu (i < 5) {
+    helu i;
+    i += 1;
+  }
+  
+  helu "Done counting!";
+matte sigona`,
+        
+        function: `namaskara
+  karya add(a, b) {
+    return a + b;
+  }
+  
+  idu result = add(10, 20);
+  helu "10 + 20 =", result;
+  
+  karya greet(name) {
+    helu "Namaskara,", name, "!";
+  }
+  
+  greet("Karnataka");
+matte sigona`,
+        
+        fibonacci: `namaskara
+  karya fibonacci(n) {
+    enadru (n <= 1) {
+      return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+  }
+  
+  helu "Fibonacci sequence:";
+  prakriye (i = 0; 10) {
+    idu fib = fibonacci(i);
+    helu "F(", i, ") =", fib;
+  }
+matte sigona`
+      };
+
+      if (examples[example]) {
+        window.editor.setValue(examples[example]);
+      }
+    };
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+  <script>
+    require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs' } });
+    
+    require(['vs/editor/editor.main'], function () {
+      window.editor = monaco.editor.create(document.getElementById('editor'), {
+        value: document.getElementById('editor').textContent,
+        language: 'javascript',
+        theme: 'vs',
+        fontSize: 14,
+        minimap: { enabled: false },
+        automaticLayout: true,
+        scrollBeyondLastLine: false,
+        renderLineHighlight: 'all',
+        lineNumbers: 'on',
+        roundedSelection: true,
+        padding: { top: 10 }
+      });
+    });
+  </script>
+</body>
+</html>
