@@ -1,6 +1,13 @@
-# KannadaScript 2.0 🕉️
+# KannadaScript 2.0
 
-**Engineering in Kannada** | A modern programming language with Kannada syntax
+<div align="center">
+  <svg width="120" height="80" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
+    <rect width="120" height="40" fill="#FFD700"/>
+    <rect y="40" width="120" height="40" fill="#DC143C"/>
+  </svg>
+</div>
+
+**ಕನ್ನಡದಲ್ಲಿ ಕೋಡಿಂಗ್** | A modern programming language with Kannada syntax
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)](https://www.typescriptlang.org/)
